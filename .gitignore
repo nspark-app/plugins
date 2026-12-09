@@ -1,5 +1,5 @@
 # 本地生成的插件包不进入仓库，发布时作为 Release 资产上传
-*.nspark
+*.nspp
 
 # NSGo 本地运行产物
 .nsgo/

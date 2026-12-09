@@ -1,5 +1,5 @@
 # 本地生成的插件包
-*.nspark
+*.nspp
 
 # 构建与临时产物
 dist/
@@ -8,3 +8,6 @@ nspark-pack-*/
 # 本地缓存与依赖
 .nspark-cache/
 node_modules/
+
+# 编辑器类型声明与工具缓存
+.nsgo/

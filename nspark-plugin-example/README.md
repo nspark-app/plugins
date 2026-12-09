@@ -20,18 +20,28 @@
 
 ## 图标与窗口材质
 
-- 按钮的加号使用 `icon="plus"`，由 NSpark 宿主通过 `tsx/icons` 注册的可复用 Lucide 图标提供。不要在交互组件中传入内联 SVG 字符串：NSGo 0.5.0 会在每次读取时重新解析并返回新指针，可能使反应式 effect 无法收敛。
+- 按钮的加号使用 `icon="circle-plus"`，由 NSpark 宿主注册的 Lucide 图标集提供。不要在交互组件中传入内联 SVG 字符串：NSGo 0.5.0 会在每次读取时重新解析并返回新指针，可能使反应式 effect 无法收敛。
 - 输入联动卡片中的输入框使用显式 `style={{ backgroundColor: "rgba(255, 255, 255, 0)" }}`。NSGo 的 `class` 位于组件内部 `Style/StyleFunc` 之下，普通 `bg-*` 类无法覆盖 `ui.Input` 默认的不透明字段底色；同时要避开 TSX 将关键字 `transparent` 读成“未设置”的行为，因此使用 alpha 为 0 的 RGBA。
 - 结果展示框使用 `bg-raised/25`，保留边框和文字的对比度，同时让窗口材质能够透出。需要更明显的材质效果时，可进一步改为 `bg-transparent`。
+
+## GoLand 类型提示
+
+项目包含 `tsconfig.json`，类型声明位于 `.nsgo/types`。首次打开项目或升级依赖后，在 nspark 仓库根目录运行：
+
+```powershell
+go run ./cmd/nspark-dev types ..\plugins\nspark-plugin-example
+```
+
+GoLand 会自动读取该配置；如果补全没有刷新，重启 GoLand 的 TypeScript 服务。
 
 ## 打包与校验
 
 在 `project-nspark/nspark` 仓库根目录运行：
 
 ```powershell
-go run ./cmd/nspark-dev pack -output ..\plugins\nspark-plugin-example.nspark ..\plugins\nspark-plugin-example
-go run ./cmd/nspark-dev check -host-api 1 -nsgo 0.5.0 ..\plugins\nspark-plugin-example.nspark
-go run ./cmd/nspark-dev test-install -host-api 1 -nsgo 0.5.0 ..\plugins\nspark-plugin-example.nspark
+go run ./cmd/nspark-dev pack -output ..\plugins\nspark-plugin-example.nspp ..\plugins\nspark-plugin-example
+go run ./cmd/nspark-dev check -host-api 1 -nsgo 0.5.0 ..\plugins\nspark-plugin-example.nspp
+go run ./cmd/nspark-dev test-install -host-api 1 -nsgo 0.5.0 ..\plugins\nspark-plugin-example.nspp
 ```
 
 `pack` 固定使用本轮支持的 Host API 1 与 NSGo 0.5.0，无需重复指定。它会自动收集清单声明的 `assets/icon.png`；生成的 `bundle.js` 只在打包暂存中使用，不会写回源码目录。
@@ -56,7 +66,7 @@ nsgo dev -target native -host 127.0.0.1 ./cmd/nspark
 打开设置中的“插件”分组，使用“更多 → 导入本地插件”选择：
 
 ```text
-project-nspark\plugins\nspark-plugin-example.nspark
+project-nspark\plugins\nspark-plugin-example.nspp
 ```
 
 安装完成后插件默认启用。回到启动器搜索“NSpark 插件测试台”，按 Enter 即可在主面板内运行；也可从插件详情点击“打开插件”。按 Esc 返回搜索。
